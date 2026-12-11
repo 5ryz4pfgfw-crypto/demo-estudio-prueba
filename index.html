@@ -301,6 +301,14 @@ footer{background:var(--tinta);color:#a59e93;padding:40px 0 calc(100px + var(--s
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
 footer a{color:#efe9df}
 
+.aviso-demo{position:fixed;inset:0;z-index:95;background:rgba(10,9,8,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:grid;place-items:end center;padding:16px 16px calc(16px + var(--safe))}
+.ad-caja{width:min(460px,100%);background:var(--papel);border-radius:24px;padding:24px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.ad-caja h3{font:400 32px/1 var(--disp);text-transform:uppercase}
+.ad-caja p{margin:12px 0 0;font-size:15.5px;color:#3e3a35}
+.ad-caja .ad-nota{font:italic 400 18px/1.3 var(--serif);color:var(--rojo)}
+.ad-bts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+@media(min-width:700px){.aviso-demo{place-items:center}}
+
 /* Barra fija en el móvil */
 .barra{position:fixed;left:12px;right:12px;bottom:calc(12px + var(--safe));z-index:50;display:grid;grid-template-columns:1fr 1fr;gap:8px;transform:translateY(160%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 .barra.on{transform:none}
@@ -332,7 +340,7 @@ body:has(.visor.open) .barra{display:none}
   <nav class="nav" aria-label="Secciones">
     <a href="#estilos">Estilos</a><a href="#buscador">¿Qué estilo?</a><a href="#equipo">Artistas</a><a href="#trabajos">Trabajos</a><a href="#piercing" id="navP" hidden>Piercing</a><a href="#micro" id="navM" hidden>Micro</a><a href="#precios">Precios</a><a href="#contacto">Cita</a>
   </nav>
-  <a class="btn btn-n" href="https://motor-consentimientos.vercel.app/firmar/estudio-prueba">Firmar</a>
+  <a class="btn btn-n" data-firmar href="#cons">Firmar</a>
 </header>
 
 <main id="inicio">
@@ -453,7 +461,7 @@ body:has(.visor.open) .barra{display:none}
       <h2 class="tit"><em>Nada de papeles</em>Firmas desde tu móvil</h2>
       <p class="intro" style="color:#bdb6ab;margin:0">Escaneas el QR del estudio, rellenas tus datos, firmas con el dedo y el consentimiento le llega al estudio en PDF. Ni colas ni bolis.</p>
       <ol class="pasos" id="pasos"><li>Escanea el QR</li><li>Rellena tus datos</li><li>Firma con el dedo</li><li>PDF al estudio</li></ol>
-      <div><a class="btn btn-c" href="https://motor-consentimientos.vercel.app/firmar/estudio-prueba">Pruébalo ahora</a></div>
+      <div><a class="btn btn-c" data-firmar href="#cons">Firmar el consentimiento</a></div>
       <div class="movil" id="movil" aria-hidden="true">
         <div class="t">Consentimiento</div>
         <div class="c" data-v="Laura Gómez Ruiz">Nombre y apellidos</div>
@@ -508,9 +516,17 @@ body:has(.visor.open) .barra{display:none}
 
 <div class="barra" id="barra">
   <a class="btn" id="waBarra" data-tw="whatsapp" data-tw-solo-enlace href="#contacto">WhatsApp</a>
-  <a class="btn btn-n" href="https://motor-consentimientos.vercel.app/firmar/estudio-prueba">Firmar</a>
+  <a class="btn btn-n" data-firmar href="#cons">Firmar</a>
 </div>
 
+<div class="aviso-demo" id="avisoDemo" role="dialog" aria-modal="true" aria-labelledby="adT" hidden>
+  <div class="ad-caja">
+    <h3 id="adT">Así firman tus clientes</h3>
+    <p>En la web de tu estudio, este botón abre el consentimiento: tu cliente rellena sus datos desde su móvil, firma con el dedo y el PDF se guarda solo en el Google Drive del estudio.</p>
+    <p class="ad-nota">En esta demo la firma está desactivada para que nadie meta datos de verdad.</p>
+    <div class="ad-bts"><button class="btn btn-c" type="button" id="adVer">Ver cómo funciona</button><button class="btn" type="button" id="adX">Cerrar</button></div>
+  </div>
+</div>
 <div class="visor" id="vis" role="dialog" aria-modal="true" aria-label="Trabajo en grande">
   <div class="vis-bar"><span id="visTx"></span><button class="vis-b" type="button" id="visX" aria-label="Cerrar">&times;</button></div>
   <div class="vis-esc" id="visEsc"><img id="visImg" alt=""></div>
@@ -982,6 +998,20 @@ window.DEMO = {
   }
   document.getElementById('piCita').addEventListener('click',function(){abrirWA('¡Hola! Quiero pedir cita para un piercing'+(PI_SEL?' de '+PI_SEL.toLowerCase():'')+'.');});
   document.getElementById('miCita').addEventListener('click',function(){abrirWA('¡Hola! Quiero información para micropigmentación'+(MI_SEL?' de '+MI_SEL.toLowerCase():'')+'.');});
+
+  /* ---------- Botones de firmar: en la demo enseñan cómo va; en un estudio real abren su consentimiento ---------- */
+  (function(){
+    var av=document.getElementById('avisoDemo'), antes=null;
+    function cerrarAv(){ av.hidden=true; document.body.style.overflow=''; if(antes) antes.focus(); }
+    document.querySelectorAll('[data-firmar]').forEach(function(a){
+      if(!document.body.hasAttribute('data-demo') && ID){ a.href='https://motor-consentimientos.vercel.app/firmar/'+encodeURIComponent(ID); return; }
+      a.addEventListener('click',function(e){ e.preventDefault(); antes=a; av.hidden=false; document.body.style.overflow='hidden'; document.getElementById('adVer').focus(); });
+    });
+    document.getElementById('adX').addEventListener('click',cerrarAv);
+    av.addEventListener('click',function(e){ if(e.target===av) cerrarAv(); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !av.hidden) cerrarAv(); });
+    document.getElementById('adVer').addEventListener('click',function(){ cerrarAv(); var c=document.getElementById('consPin'); scrollTo({top:c.getBoundingClientRect().top+scrollY,behavior:reduce?'auto':'smooth'}); });
+  })();
 
   /* ---------- Código QR de adorno (patrón fijo) ---------- */
   (function(){ var d='', s=7, i, j; function cuadro(x,y){d+='M'+x+' '+y+'h7v7h-7zM'+(x+1)+' '+(y+1)+'v5h5v-5zM'+(x+2)+' '+(y+2)+'h3v3h-3z';}
