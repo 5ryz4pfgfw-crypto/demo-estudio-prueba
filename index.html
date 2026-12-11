@@ -183,6 +183,64 @@ h1,h2,h3{margin:0;font-weight:400}
 .vis-esc img{max-height:100%;max-width:100%;object-fit:contain;transition:transform .3s}
 .vis-esc.zoom img{transform:scale(2.4);cursor:zoom-out}
 
+/* Piercing */
+#piercing{background:#121417;color:#eef0f2}
+#piercing .tit em{color:#a9c7e6}
+#piercing .intro{color:#aeb4bb}
+.pi-grid{display:grid;gap:24px;margin-top:30px}
+.oreja{position:relative;width:min(340px,86vw);margin:0 auto}
+.oreja svg{width:100%;height:auto;display:block}
+.oreja .linea{fill:none;stroke:#e7d2c4;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.oreja .piel{fill:#2a2522}
+.oreja .fina{fill:none;stroke:#bfa999;stroke-width:2.2;stroke-linecap:round}
+.punto{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:0;background:transparent;padding:0}
+.punto::before{content:"";position:absolute;inset:10px;border-radius:50%;background:#dfe7ef;box-shadow:0 0 0 3px rgba(223,231,239,.25);transition:all .25s}
+.punto::after{content:"";position:absolute;inset:4px;border-radius:50%;border:1.5px solid rgba(223,231,239,.5);animation:latido 2.2s ease-out infinite;animation-delay:var(--d,0s)}
+.punto[aria-pressed="true"]::before{background:#a9c7e6;inset:7px;box-shadow:0 0 0 6px rgba(169,199,230,.3)}
+@keyframes latido{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.5);opacity:0}}
+.pi-info{border:1px solid rgba(238,240,242,.15);border-radius:20px;padding:20px;background:rgba(255,255,255,.04)}
+.pi-info small{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.55}
+.pi-info h3{font:400 40px/1 var(--disp);text-transform:uppercase;margin:6px 0 4px}
+.pi-info .pp{font:italic 400 26px/1 var(--serif);color:#a9c7e6}
+.pi-info p{margin:10px 0 0;font-size:15px;opacity:.82}
+.pi-info .datos{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pi-info .datos span{font-size:12.5px;padding:5px 10px;border-radius:99px;border:1px solid rgba(238,240,242,.2)}
+.lista-p{margin-top:16px;columns:2;column-gap:20px;font-size:14.5px}
+.lista-p div{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid rgba(238,240,242,.1);break-inside:avoid}
+.lista-p b{font-weight:500;opacity:.9}
+.lista-p span{white-space:nowrap}
+#micro .tit{font-size:clamp(40px,10.6vw,120px)}
+@media(max-width:600px){#micro .lista-p{columns:1}}
+.lista-p button{all:unset;cursor:pointer}
+.tira{display:flex;gap:10px;overflow-x:auto;margin-top:26px;padding-bottom:6px;scrollbar-width:none}
+.tira::-webkit-scrollbar{display:none}
+.tira button{flex:none;width:150px;aspect-ratio:4/5;border:0;padding:0;border-radius:14px;overflow:hidden;background:#222}
+.tira img{width:100%;height:100%;object-fit:cover}
+.ap-cta{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px}
+#piercing .btn{border-color:rgba(238,240,242,.4);color:#eef0f2}
+#piercing .btn-c{background:#dfe7ef;border-color:#dfe7ef;color:#121417}
+@media(min-width:900px){.pi-grid{grid-template-columns:1fr 1fr;align-items:center}}
+
+/* Micropigmentación */
+#micro{background:#f2e4dc;color:#2a1b17}
+#micro .tit em{color:#b0505a}
+.mi-tabs{display:flex;gap:8px;margin-top:28px;overflow-x:auto;scrollbar-width:none}
+.mi-tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid rgba(42,27,23,.2);background:transparent;font-size:15px}
+.mi-tabs button[aria-selected="true"]{background:#2a1b17;color:#f2e4dc;border-color:#2a1b17}
+.mi-card{display:grid;gap:18px;margin-top:18px;padding:22px;border-radius:24px;background:#fbf4ef;box-shadow:0 20px 50px -30px rgba(60,20,20,.35)}
+.mi-ilu{aspect-ratio:16/9;border-radius:18px;background:radial-gradient(120% 120% at 30% 20%,#f9e3d6,#e8c4b1);display:grid;place-items:center;overflow:hidden}
+.mi-ilu svg{width:86%;height:auto}
+.mi-ilu .trazo{stroke-dasharray:var(--l,400);stroke-dashoffset:var(--l,400);animation:trazar 1.6s cubic-bezier(.4,0,.2,1) forwards;animation-delay:var(--d,0s)}
+@keyframes trazar{to{stroke-dashoffset:0}}
+.mi-card h3{font:400 38px/1 var(--disp);text-transform:uppercase}
+.mi-card .pp{font:italic 400 26px/1.1 var(--serif);color:#b0505a;margin-top:4px}
+.mi-card p{margin:10px 0 0;font-size:15.5px;color:#5a4640}
+.mi-card .datos{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.mi-card .datos span{font-size:12.5px;padding:5px 10px;border-radius:99px;background:#f2e4dc}
+#micro .lista-p div{border-color:rgba(42,27,23,.12)}
+#micro .btn-c{background:#b0505a;border-color:#b0505a}
+@media(min-width:900px){.mi-card{grid-template-columns:1.1fr .9fr;align-items:center}}
+
 /* Precios (del panel) */
 #precios{background:#e5ddd0}
 #precios .tw-s{gap:0;grid-template-columns:1fr;margin-top:36px;border-top:1.5px solid var(--tinta)}
@@ -260,7 +318,7 @@ body:has(.visor.open) .barra{display:none}
 <header class="hdr" id="hdr">
   <a class="marca" href="#inicio"><i></i>Estudio Prueba</a>
   <nav class="nav" aria-label="Secciones">
-    <a href="#estilos">Estilos</a><a href="#buscador">¿Qué estilo?</a><a href="#equipo">Artistas</a><a href="#trabajos">Trabajos</a><a href="#precios">Precios</a><a href="#contacto">Cita</a>
+    <a href="#estilos">Estilos</a><a href="#buscador">¿Qué estilo?</a><a href="#equipo">Artistas</a><a href="#trabajos">Trabajos</a><a href="#piercing" id="navP" hidden>Piercing</a><a href="#micro" id="navM" hidden>Micro</a><a href="#precios">Precios</a><a href="#contacto">Cita</a>
   </nav>
   <a class="btn btn-n" href="https://motor-consentimientos.vercel.app/firmar/estudio-prueba">Firmar</a>
 </header>
@@ -327,6 +385,46 @@ body:has(.visor.open) .barra{display:none}
     <h2 class="tit rev"><em>Trabajos</em>Hechos aquí</h2>
     <div class="filtros" id="filtros" role="group" aria-label="Filtrar trabajos"></div>
     <div class="gal" id="gal"></div>
+  </div>
+</section>
+
+<section class="bloque" id="piercing" hidden>
+  <div class="wrap">
+    <h2 class="tit rev"><em>También hacemos</em>Piercing</h2>
+    <p class="intro rev" id="piTexto"></p>
+    <div class="pi-grid">
+      <div class="oreja" id="oreja">
+        <svg viewBox="0 0 300 400" aria-hidden="true">
+          <path class="piel" d="M96 118C88 52 168 18 222 44c52 26 62 104 36 168-14 34-30 52-38 84-8 34-28 80-70 82-36 2-54-30-44-62 6-20 2-34-12-42-16-10-18-40-4-50 10-8 10-32 0-48-10-18 4-40 6-58z"/>
+          <path class="linea" d="M96 118C88 52 168 18 222 44c52 26 62 104 36 168-14 34-30 52-38 84-8 34-28 80-70 82-36 2-54-30-44-62 6-20 2-34-12-42-16-10-18-40-4-50 10-8 10-32 0-48-10-18 4-40 6-58z"/>
+          <path class="fina" d="M112 116c0-46 64-72 108-52 38 18 44 84 22 140-10 26-24 40-30 66"/>
+          <path class="fina" d="M150 102c26 4 56 32 54 76-2 40-28 66-50 84"/>
+          <path class="fina" d="M150 102c14-14 40-18 58-8"/>
+          <path class="fina" d="M106 160c22-8 52-6 70 6"/>
+          <ellipse cx="124" cy="214" rx="13" ry="17" fill="#120f0e"/>
+          <path class="fina" d="M100 236c10 2 16 16 10 30"/>
+          <path class="fina" d="M148 284c14-4 24 4 24 14"/>
+        </svg>
+      </div>
+      <div>
+        <div class="pi-info" id="piInfo" aria-live="polite"></div>
+        <div class="lista-p" id="piLista"></div>
+        <div class="ap-cta"><button class="btn btn-c" type="button" id="piCita">Pedir cita de piercing</button></div>
+      </div>
+    </div>
+    <div class="tira" id="piFotos" hidden></div>
+  </div>
+</section>
+
+<section class="bloque" id="micro" hidden>
+  <div class="wrap">
+    <h2 class="tit rev"><em>Belleza que dura</em>Micropigmentación</h2>
+    <p class="intro rev" id="miTexto" style="color:#5a4640"></p>
+    <div class="mi-tabs" id="miTabs" role="tablist" aria-label="Tratamientos"></div>
+    <div class="mi-card" id="miCard" role="tabpanel"></div>
+    <div class="lista-p" id="miLista" style="margin-top:22px"></div>
+    <div class="ap-cta"><button class="btn btn-c" type="button" id="miCita">Pedir cita de micropigmentación</button></div>
+    <div class="tira" id="miFotos" hidden></div>
   </div>
 </section>
 
@@ -432,39 +530,61 @@ body:has(.visor.open) .barra{display:none}
 <!-- Contenido inventado de la demo. En la web de un estudio de verdad se quita data-demo del body
      y el equipo y los trabajos salen de su panel. -->
 <script>
+/* Ficha de cada estilo (los nombres son los mismos que el estudio elige en su panel para cada foto) */
+window.ESTILO_INFO = {
+  'Realismo B/N': {nombre:'Realismo', sub:'en blanco y negro', ac:'#b9b4ac', bg:'#151515', desc:'Retratos, animales y escenas con sombras que parecen fotos. Piezas medianas y grandes, en una o varias sesiones.', k:{tinta:'negro', tam:['mediano','grande'], rollo:'detalle'}},
+  'Realismo a color': {nombre:'Realismo', sub:'a color', ac:'#f0a050', bg:'#1d140c', desc:'Mascotas, flores y retratos con todo su color. Pigmentos de larga duración para que no se apague con los años.', k:{tinta:'color', tam:['mediano','grande'], rollo:'detalle'}},
+  'Japonés': {nombre:'Japonés', sub:'irezumi', ac:'#ff5a4a', bg:'#1c0e0c', desc:'Flor de cerezo, koi, olas y dragones con fondos de viento y agua. Para brazos, espaldas y piezas que crecen.', k:{tinta:'color', tam:['grande'], rollo:'fuerza'}},
+  'Tradicional': {nombre:'Tradicional', sub:'old school', ac:'#f2c230', bg:'#1b1708', desc:'Línea gorda, colores sólidos y diseños clásicos que aguantan toda la vida: corazones, golondrinas, puñales.', k:{tinta:'color', tam:['pequeño','mediano'], rollo:'fuerza'}},
+  'Neotradicional': {nombre:'Neotradicional', sub:'clásico con detalle', ac:'#5fcf8d', bg:'#0c1811', desc:'La base del tradicional con más detalle, degradados y colores ricos. Serpientes, flores y animales con carácter.', k:{tinta:'color', tam:['mediano','grande'], rollo:'detalle'}},
+  'Acuarela': {nombre:'Acuarela', sub:'color pintado a pincel', ac:'#c191f0', bg:'#15101c', desc:'Manchas de color que parecen pintadas a pincel, con línea fina encima para que el diseño siga nítido.', k:{tinta:'color', tam:['pequeño','mediano'], rollo:'delicado'}},
+  'Fine line': {nombre:'Fine line', sub:'línea fina', ac:'#d8c4a4', bg:'#17140f', desc:'Líneas finísimas, botánica y frases pequeñas. Elegante y discreto, perfecto para tu primer tatuaje.', k:{tinta:'negro', tam:['pequeño','mediano'], rollo:'delicado'}},
+  'Blackwork': {nombre:'Blackwork', sub:'negro sólido y puntillismo', ac:'#f1ede4', bg:'#0b0b0b', desc:'Negro sólido, mandalas y puntillismo. Piezas que se ven desde lejos y no pierden fuerza.', k:{tinta:'negro', tam:['mediano','grande'], rollo:'fuerza'}},
+  'Geométrico': {nombre:'Geométrico', sub:'líneas y formas', ac:'#9fd3ff', bg:'#0d1319', desc:'Formas, simetrías y patrones milimétricos que se adaptan a la forma de tu cuerpo.', k:{tinta:'negro', tam:['mediano','grande'], rollo:'detalle'}},
+  'Lettering': {nombre:'Lettering', sub:'letras', ac:'#ff8d7e', bg:'#141211', desc:'Nombres, fechas y frases en gótica, caligrafía o a mano. Te enseñamos varias letras antes de decidir.', k:{tinta:'negro', tam:['pequeño'], rollo:'fuerza'}},
+  'Minimalista': {nombre:'Minimalista', sub:'pequeño y limpio', ac:'#e8e1d4', bg:'#121212', desc:'Símbolos y detalles pequeños con muy pocas líneas. Ideal si es tu primera vez.', k:{tinta:'negro', tam:['pequeño'], rollo:'delicado'}},
+  'Cover up': {nombre:'Cover up', sub:'tapar y renovar', ac:'#ffb15c', bg:'#17110b', desc:'Tapamos o renovamos ese tatuaje que ya no te gusta con un diseño nuevo pensado para esconderlo.', k:null}
+};
+/* Contenido inventado de la demo. En la web de un estudio de verdad se quita data-demo del body
+   y el equipo, los trabajos, el piercing y la micropigmentación salen de su panel. */
 window.DEMO = {
   equipo: [
     {id:'dani', nombre:'Dani Ortega', estilo:'Realismo en blanco y negro', bio:'Retratos, animales y sombras que parecen fotos. Le encanta perderse en los detalles de una mirada.', foto:'img/realismo-bn.jpg'},
     {id:'irene', nombre:'Irene Valls', estilo:'Realismo a color', bio:'Mascotas, flores y paisajes con todo su color. Si lo quieres vivo, es tu artista.', foto:'img/realismo-color.jpg'},
     {id:'alex', nombre:'Álex Romero', estilo:'Japonés', bio:'Cerezos, koi, olas y dragones. Piezas grandes que se van ampliando cita a cita.', foto:'img/japones.jpg'},
     {id:'paco', nombre:'Paco Rubio', estilo:'Tradicional y neotradicional', bio:'Línea gorda y colores sólidos de los que duran toda la vida. Clásicos con carácter.', foto:'img/tradicional.jpg'},
-    {id:'lucia', nombre:'Lucía Ferrer', estilo:'Fine line y acuarela', bio:'Líneas finas, botánica, letras a mano y manchas de color. Pequeño y elegante.', foto:'img/fineline.jpg'},
-    {id:'marta', nombre:'Marta Sanz', estilo:'Blackwork y lettering', bio:'Negro sólido, mandalas, puntillismo y letras góticas. Diseños únicos, nunca repite.', foto:'img/blackwork.jpg'}
+    {id:'lucia', nombre:'Lucía Ferrer', estilo:'Fine line, acuarela y piercing', bio:'Líneas finas, botánica, letras a mano y manchas de color. También es la piercer del estudio.', foto:'img/fineline.jpg'},
+    {id:'marta', nombre:'Marta Sanz', estilo:'Blackwork, lettering y micropigmentación', bio:'Negro sólido, mandalas y letras góticas. Y cejas pelo a pelo que no se notan.', foto:'img/blackwork.jpg'}
   ],
   estilos: [
-    {id:'realismo-bn', nombre:'Realismo', sub:'en blanco y negro', artista:'dani', foto:'img/realismo-bn.jpg', ac:'#b9b4ac', bg:'#151515', precio:'Desde 180 €', desc:'Retratos, animales y escenas con sombras que parecen fotos. Piezas medianas y grandes, en una o varias sesiones.', k:{tinta:'negro', tam:['mediano','grande'], rollo:'detalle'}},
-    {id:'realismo-color', nombre:'Realismo', sub:'a color', artista:'irene', foto:'img/realismo-color.jpg', ac:'#f0a050', bg:'#1d140c', precio:'Desde 200 €', desc:'Mascotas, flores y retratos con todo su color. Pigmentos de larga duración para que no se apague con los años.', k:{tinta:'color', tam:['mediano','grande'], rollo:'detalle'}},
-    {id:'japones', nombre:'Japonés', sub:'irezumi', artista:'alex', foto:'img/japones.jpg', ac:'#ff5a4a', bg:'#1c0e0c', precio:'Desde 150 €', desc:'Flor de cerezo, koi, olas y dragones con fondos de viento y agua. Para brazos, espaldas y piezas que crecen.', k:{tinta:'color', tam:['grande'], rollo:'fuerza'}},
-    {id:'tradicional', nombre:'Tradicional', sub:'old school', artista:'paco', foto:'img/tradicional.jpg', ac:'#f2c230', bg:'#1b1708', precio:'Desde 80 €', desc:'Línea gorda, colores sólidos y diseños clásicos que aguantan toda la vida: corazones, golondrinas, puñales.', k:{tinta:'color', tam:['pequeño','mediano'], rollo:'fuerza'}},
-    {id:'neotradicional', nombre:'Neotradicional', sub:'clásico con detalle', artista:'paco', foto:'img/neotradicional.jpg', ac:'#5fcf8d', bg:'#0c1811', precio:'Desde 120 €', desc:'La base del tradicional con más detalle, degradados y colores ricos. Serpientes, flores y animales con carácter.', k:{tinta:'color', tam:['mediano','grande'], rollo:'detalle'}},
-    {id:'acuarela', nombre:'Acuarela', sub:'color pintado a pincel', artista:'lucia', foto:'img/acuarela.jpg', ac:'#c191f0', bg:'#15101c', precio:'Desde 100 €', desc:'Manchas de color que parecen pintadas a pincel, con línea fina encima para que el diseño siga nítido.', k:{tinta:'color', tam:['pequeño','mediano'], rollo:'delicado'}},
-    {id:'fineline', nombre:'Fine line', sub:'línea fina', artista:'lucia', foto:'img/fineline.jpg', ac:'#d8c4a4', bg:'#17140f', precio:'Desde 60 €', desc:'Líneas finísimas, botánica y frases pequeñas. Elegante y discreto, perfecto para tu primer tatuaje.', k:{tinta:'negro', tam:['pequeño','mediano'], rollo:'delicado'}},
-    {id:'blackwork', nombre:'Blackwork', sub:'geométrico y puntillismo', artista:'marta', foto:'img/blackwork.jpg', ac:'#f1ede4', bg:'#0b0b0b', precio:'Desde 100 €', desc:'Negro sólido, mandalas, geometría y puntillismo. Piezas que se ven desde lejos y no pierden fuerza.', k:{tinta:'negro', tam:['mediano','grande'], rollo:'fuerza'}},
-    {id:'lettering', nombre:'Lettering', sub:'letras', artista:'marta', foto:'img/lettering.jpg', ac:'#ff8d7e', bg:'#141211', precio:'Desde 60 €', desc:'Nombres, fechas y frases en gótica, caligrafía o a mano. Te enseñamos varias letras antes de decidir.', k:{tinta:'negro', tam:['pequeño'], rollo:'fuerza'}}
+    {estilo:'Realismo B/N', artista:'dani', foto:'img/realismo-bn.jpg', precio:'Desde 180 €'},
+    {estilo:'Realismo a color', artista:'irene', foto:'img/realismo-color.jpg', precio:'Desde 200 €'},
+    {estilo:'Japonés', artista:'alex', foto:'img/japones.jpg', precio:'Desde 150 €'},
+    {estilo:'Tradicional', artista:'paco', foto:'img/tradicional.jpg', precio:'Desde 80 €'},
+    {estilo:'Neotradicional', artista:'paco', foto:'img/neotradicional.jpg', precio:'Desde 120 €'},
+    {estilo:'Acuarela', artista:'lucia', foto:'img/acuarela.jpg', precio:'Desde 100 €'},
+    {estilo:'Fine line', artista:'lucia', foto:'img/fineline.jpg', precio:'Desde 60 €'},
+    {estilo:'Blackwork', artista:'marta', foto:'img/blackwork.jpg', precio:'Desde 100 €'},
+    {estilo:'Lettering', artista:'marta', foto:'img/lettering.jpg', precio:'Desde 60 €'}
   ],
   fotos: [
-    {url:'img/realismo-bn.jpg', estilo:'realismo-bn', artista:'dani', zona:'Antebrazo'},
-    {url:'img/japones.jpg', estilo:'japones', artista:'alex', zona:'Brazo'},
-    {url:'img/fineline.jpg', estilo:'fineline', artista:'lucia', zona:'Antebrazo'},
-    {url:'img/tradicional.jpg', estilo:'tradicional', artista:'paco', zona:'Antebrazo'},
-    {url:'img/realismo-color.jpg', estilo:'realismo-color', artista:'irene', zona:'Brazo'},
-    {url:'img/blackwork.jpg', estilo:'blackwork', artista:'marta', zona:'Hombro'},
-    {url:'img/acuarela.jpg', estilo:'acuarela', artista:'lucia', zona:'Muslo'},
-    {url:'img/neotradicional.jpg', estilo:'neotradicional', artista:'paco', zona:'Gemelo'},
-    {url:'img/cosmos.jpg', estilo:'realismo-color', artista:'irene', zona:'Antebrazo'},
-    {url:'img/lettering.jpg', estilo:'lettering', artista:'marta', zona:'Antebrazo'},
-    {url:'img/script.jpg', estilo:'fineline', artista:'lucia', zona:'Costillas'}
-  ]
+    {url:'img/realismo-bn.jpg', estilo:'Realismo B/N', artista:'dani', zona:'Antebrazo'},
+    {url:'img/japones.jpg', estilo:'Japonés', artista:'alex', zona:'Brazo'},
+    {url:'img/fineline.jpg', estilo:'Fine line', artista:'lucia', zona:'Antebrazo'},
+    {url:'img/tradicional.jpg', estilo:'Tradicional', artista:'paco', zona:'Antebrazo'},
+    {url:'img/realismo-color.jpg', estilo:'Realismo a color', artista:'irene', zona:'Brazo'},
+    {url:'img/blackwork.jpg', estilo:'Blackwork', artista:'marta', zona:'Hombro'},
+    {url:'img/acuarela.jpg', estilo:'Acuarela', artista:'lucia', zona:'Muslo'},
+    {url:'img/neotradicional.jpg', estilo:'Neotradicional', artista:'paco', zona:'Gemelo'},
+    {url:'img/cosmos.jpg', estilo:'Realismo a color', artista:'irene', zona:'Antebrazo'},
+    {url:'img/lettering.jpg', estilo:'Lettering', artista:'marta', zona:'Antebrazo'},
+    {url:'img/script.jpg', estilo:'Fine line', artista:'lucia', zona:'Costillas'}
+  ],
+  apartados: {piercing:true, micro:true},
+  piercing: {texto:'Titanio implantológico, joya incluida y revisión gratis al mes. Siempre con aguja estéril de un solo uso, nunca con pistola.',
+    precios:[{nombre:'Lóbulo',precio:'25 €'},{nombre:'Lóbulo alto',precio:'30 €'},{nombre:'Hélix',precio:'35 €'},{nombre:'Hélix frontal',precio:'35 €'},{nombre:'Tragus',precio:'35 €'},{nombre:'Antitragus',precio:'35 €'},{nombre:'Conch',precio:'40 €'},{nombre:'Daith',precio:'40 €'},{nombre:'Rook',precio:'40 €'},{nombre:'Industrial',precio:'50 €'},{nombre:'Nariz',precio:'35 €'},{nombre:'Septum',precio:'40 €'},{nombre:'Ombligo',precio:'40 €'}]},
+  micro: {texto:'Resultado natural que dura de 1 a 3 años. Diseñamos la forma contigo antes de empezar y el retoque al mes va incluido.',
+    precios:[{nombre:'Cejas pelo a pelo',precio:'250 €'},{nombre:'Cejas efecto polvo',precio:'220 €'},{nombre:'Labios',precio:'280 €'},{nombre:'Eyeliner',precio:'180 €'},{nombre:'Retoque anual',precio:'120 €'}]}
 };
 </script>
 
@@ -482,16 +602,46 @@ window.DEMO = {
 
   /* ---------- Datos: en la demo, inventados; en un estudio real, del panel ---------- */
   var EQUIPO=[], ESTILOS=[], FOTOS=[];
+  var EXTRA={apartados:{}, piercing:{}, micro:{}}, FOTOS_P=[], FOTOS_M=[];
+  var ESPECIALES=['Piercing','Micropigmentación'];
+  function fichaEstilo(nombre,extra){
+    var i=ESTILO_INFO[nombre]||{nombre:nombre, sub:'', ac:'#e0453a', bg:'#121110', desc:'', k:null};
+    return {id:nombre, nombre:i.nombre, sub:i.sub, ac:i.ac, bg:i.bg, desc:(extra&&extra.desc)||i.desc, k:i.k, foto:extra&&extra.foto||'', artista:extra&&extra.artista||'', precio:extra&&extra.precio||''};
+  }
+  function separarEspeciales(lista){
+    FOTOS_P=lista.filter(function(f){return f.estilo==='Piercing'});
+    FOTOS_M=lista.filter(function(f){return f.estilo==='Micropigmentación'});
+    return lista.filter(function(f){return ESPECIALES.indexOf(f.estilo)<0});
+  }
   function prepararDemo(){
-    EQUIPO = DEMO.equipo; ESTILOS = DEMO.estilos; FOTOS = DEMO.fotos;
+    EQUIPO = DEMO.equipo;
+    ESTILOS = DEMO.estilos.map(function(e){return fichaEstilo(e.estilo,e)});
+    FOTOS = separarEspeciales(DEMO.fotos);
+    EXTRA = {apartados:DEMO.apartados, piercing:DEMO.piercing, micro:DEMO.micro};
   }
   function prepararPanel(d){
     var colores=['#e0453a','#f0a050','#5fcf8d','#c191f0','#f2c230','#7fb6ff'];
     EQUIPO = (d.equipo||[]).map(function(p,i){return {id:'a'+i, nombre:p.nombre||'', estilo:p.estilo||'', bio:p.bio||'', foto:/^https:\/\//.test(p.foto||'')?p.foto:'', instagram:p.instagram||''}});
-    ESTILOS = EQUIPO.filter(function(p){return p.estilo}).map(function(p,i){
-      return {id:'e'+i, nombre:p.estilo, sub:'', artista:p.id, foto:p.foto, ac:colores[i%colores.length], bg:'#121110', precio:'', desc:p.bio, k:null};
-    });
-    FOTOS = (d.fotos||[]).filter(function(f){return /^https:\/\//.test(f.url||'')}).map(function(f){return {url:f.url, zona:String(f.zona||'').trim()}});
+    var todas = (d.fotos||[]).filter(function(f){return /^https:\/\//.test(f.url||'')}).map(function(f){return {url:f.url, zona:String(f.zona||'').trim(), estilo:String(f.estilo||'').trim()}});
+    FOTOS = separarEspeciales(todas);
+    /* Si el estudio ha marcado el estilo de sus fotos, la sección de estilos sale de ahí; si no, de su equipo */
+    var vistos={}, orden=Object.keys(ESTILO_INFO);
+    FOTOS.forEach(function(f){ if(f.estilo && !vistos[f.estilo]) vistos[f.estilo]=f.url; });
+    var nombres=Object.keys(vistos).sort(function(a,b){var x=orden.indexOf(a),y=orden.indexOf(b);return (x<0?99:x)-(y<0?99:y)});
+    if(nombres.length){
+      ESTILOS = nombres.map(function(n){
+        var clave=(ESTILO_INFO[n]?ESTILO_INFO[n].nombre:n).toLowerCase(), a=null;
+        EQUIPO.forEach(function(p){ if(!a && p.estilo.toLowerCase().indexOf(clave)>=0) a=p; });
+        FOTOS.forEach(function(f){ if(f.estilo===n && a) f.artista=a.id; });
+        return fichaEstilo(n,{foto:vistos[n], artista:a?a.id:''});
+      });
+    } else {
+      ESTILOS = EQUIPO.filter(function(p){return p.estilo}).map(function(p,i){
+        return {id:'eq'+i, nombre:p.estilo, sub:'', artista:p.id, foto:p.foto, ac:colores[i%colores.length], bg:'#121110', precio:'', desc:p.bio, k:null};
+      });
+    }
+    var c=d.contenido||{};
+    EXTRA = {apartados:c.apartados||{}, piercing:c.piercing||{}, micro:c.micro||{}};
   }
   function artista(id){for(var i=0;i<EQUIPO.length;i++) if(EQUIPO[i].id===id) return EQUIPO[i]; return null;}
   function estilo(id){for(var i=0;i<ESTILOS.length;i++) if(ESTILOS[i].id===id) return ESTILOS[i]; return null;}
@@ -526,7 +676,7 @@ window.DEMO = {
     },2200);
 
     var ab=document.getElementById('abanico'); ab.textContent='';
-    var elegidas=esDemo?['realismo-color','japones','realismo-bn']:[];
+    var elegidas=esDemo?['Realismo a color','Japonés','Realismo B/N']:[];
     var fotos=elegidas.map(estilo).filter(Boolean);
     if(!fotos.length) fotos=ESTILOS.filter(function(s){return s.foto}).slice(0,3);
     if(!fotos.length) FOTOS.slice(0,3).forEach(function(f){fotos.push({foto:f.url,nombre:f.zona||'Trabajo'})});
@@ -559,7 +709,7 @@ window.DEMO = {
       var pie=el('div','est-pie');
       if(a){var ch=el('a','chip-a'); ch.href='#equipo'; var ii=el('i',null,iniciales(a.nombre)); ch.appendChild(ii); ch.appendChild(document.createTextNode(a.nombre)); pie.appendChild(ch);}
       if(s.precio) pie.appendChild(el('span','precio',s.precio));
-      if(esDemo){var b=el('button','btn','Ver trabajos'); b.type='button'; b.addEventListener('click',function(){filtrar('e:'+s.id,true)}); pie.appendChild(b);}
+      if(FOTOS.some(function(f){return f.estilo===s.id})){var b=el('button','btn','Ver trabajos'); b.type='button'; b.addEventListener('click',function(){filtrar('e:'+s.id,true)}); pie.appendChild(b);}
       tx.appendChild(pie); art.appendChild(tx); esc.appendChild(art);
       var d=el('button'); d.type='button'; d.setAttribute('aria-label',nombreEstilo(s));
       d.addEventListener('click',function(){irEstilo(i)}); db.appendChild(d); dots.push(d);
@@ -624,7 +774,7 @@ window.DEMO = {
       abrirWA(l.join('\n'));
     });
     bts.appendChild(w);
-    var v=el('button','btn','Ver trabajos'); v.type='button'; v.addEventListener('click',function(){filtrar('e:'+s.id,true)}); bts.appendChild(v);
+    if(FOTOS.some(function(f){return f.estilo===s.id})){var v=el('button','btn','Ver trabajos'); v.type='button'; v.addEventListener('click',function(){filtrar('e:'+s.id,true)}); bts.appendChild(v);}
     d.appendChild(bts);
     var o=el('div','otra'), ob=el('button',null,'Enséñame otra opción'); ob.type='button'; ob.addEventListener('click',function(){recomendar(n+1)}); o.appendChild(ob); d.appendChild(o);
     res.appendChild(d); root.style.setProperty('--ac',s.ac);
@@ -643,7 +793,7 @@ window.DEMO = {
       if(p.estilo) b.appendChild(el('div','e',p.estilo));
       if(p.bio) b.appendChild(el('p','b',p.bio));
       if(p.instagram){var ig=el('a','ig','@'+p.instagram); ig.href='https://instagram.com/'+encodeURIComponent(p.instagram); ig.target='_blank'; ig.rel='noopener'; ig.addEventListener('click',function(e){e.stopPropagation()}); b.appendChild(ig);}
-      if(esDemo) b.addEventListener('click',function(){filtrar('a:'+p.id,true)});
+      if(FOTOS.some(function(f){return f.artista===p.id})) b.addEventListener('click',function(){filtrar('a:'+p.id,true)});
       else b.style.cursor='default';
       box.appendChild(b);
     });
@@ -656,8 +806,9 @@ window.DEMO = {
   function filtros(){
     var box=document.getElementById('filtros'); box.textContent='';
     var ops=[['','Todos',FOTOS.length]];
-    if(esDemo){
-      ESTILOS.forEach(function(s){var n=FOTOS.filter(function(f){return f.estilo===s.id}).length; if(n) ops.push(['e:'+s.id,nombreEstilo(s).replace(' en blanco y negro',' B/N'),n]);});
+    var conEstilo=FOTOS.some(function(f){return f.estilo});
+    if(conEstilo){
+      ESTILOS.forEach(function(s){var n=FOTOS.filter(function(f){return f.estilo===s.id}).length; if(n) ops.push(['e:'+s.id,corto(s),n]);});
       EQUIPO.forEach(function(a){var n=FOTOS.filter(function(f){return f.artista===a.id}).length; if(n) ops.push(['a:'+a.id,a.nombre.split(' ')[0],n]);});
     } else {
       var c={}; FOTOS.forEach(function(f){if(f.zona) c[f.zona]=(c[f.zona]||0)+1});
@@ -669,6 +820,7 @@ window.DEMO = {
       b.appendChild(el('i',null,o[2])); b.addEventListener('click',function(){filtrar(o[0],false)}); box.appendChild(b);
     });
   }
+  function corto(s){return nombreEstilo(s).replace(' en blanco y negro',' B/N');}
   function filtrar(f,ir){
     filtro=f;
     document.querySelectorAll('#filtros button').forEach(function(b){var on=b.dataset.f===f; b.setAttribute('aria-pressed',on); if(on) b.scrollIntoView({block:'nearest',inline:'center'});});
@@ -717,6 +869,91 @@ window.DEMO = {
       if(!mov){ if(e.target!==vImg){cerrar();return;} origen(e); vEsc.classList.add('zoom'); } });
     vEsc.addEventListener('pointercancel',function(){sx=null});
   })();
+
+  /* ---------- Piercing y micropigmentación (el estudio los activa en su panel) ---------- */
+  function sinTildes(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
+  function precioDe(lista,claves){
+    var r=null; (lista||[]).forEach(function(p){ var n=sinTildes(p.nombre); if(!r && claves.some(function(k){return n===k})) r=p; });
+    if(!r) (lista||[]).forEach(function(p){ var n=sinTildes(p.nombre); if(!r && claves.some(function(k){return n.indexOf(k)>=0})) r=p; });
+    return r;
+  }
+  function listaPrecios(box,lista,alTocar){
+    box.textContent=''; box.hidden=!(lista&&lista.length);
+    (lista||[]).forEach(function(p){ var d=el('div'), b=el('b',null,p.nombre); d.appendChild(b); d.appendChild(el('span',null,p.precio||'')); box.appendChild(d); });
+  }
+  function tira(box,fotos){
+    box.textContent=''; box.hidden=!fotos.length;
+    fotos.forEach(function(f,i){ var b=el('button'); b.type='button'; var im=el('img'); im.src=f.url; im.alt=''; im.loading='lazy'; b.appendChild(im);
+      b.addEventListener('click',function(){vista=fotos; abrir(i);}); box.appendChild(b); });
+  }
+  var ZONAS_OREJA=[
+    {n:'Hélix', k:['helix','helix superior'], x:87, y:35, cura:'3 a 6 meses', dolor:'Medio', t:'El borde de arriba de la oreja. El clásico para empezar a llenar la oreja.'},
+    {n:'Hélix frontal', k:['helix frontal','forward helix','helix delantero'], x:34, y:28, cura:'3 a 6 meses', dolor:'Medio', t:'En la parte de delante del borde, pegado a la cara. Queda genial doble o triple.'},
+    {n:'Industrial', k:['industrial'], x:60, y:12, cura:'6 a 9 meses', dolor:'Alto', t:'Dos agujeros unidos por una barra que cruza la parte de arriba de la oreja.'},
+    {n:'Rook', k:['rook'], x:55, y:29, cura:'6 a 9 meses', dolor:'Medio-alto', t:'En el pliegue de cartílago de la parte alta de dentro. Discreto y muy de moda.'},
+    {n:'Daith', k:['daith'], x:42, y:43, cura:'6 a 9 meses', dolor:'Medio', t:'En el pliegue que está justo encima de la entrada del oído.'},
+    {n:'Conch', k:['conch','concha'], x:58, y:50, cura:'6 a 9 meses', dolor:'Medio', t:'En el centro de la oreja, la parte hundida. Lleva aro o pendiente plano.'},
+    {n:'Tragus', k:['tragus'], x:31, y:60, cura:'3 a 6 meses', dolor:'Medio', t:'La pestañita de cartílago que tapa la entrada del oído.'},
+    {n:'Antitragus', k:['antitragus'], x:53, y:71, cura:'6 a 9 meses', dolor:'Medio-alto', t:'El bultito de cartílago enfrente del tragus, encima del lóbulo.'},
+    {n:'Lóbulo alto', k:['lobulo alto','segundo agujero'], x:61, y:79, cura:'6 a 8 semanas', dolor:'Bajo', t:'Un poco más arriba del agujero de siempre. Ideal para hacer combinaciones.'},
+    {n:'Lóbulo', k:['lobulo'], x:50, y:86, cura:'6 a 8 semanas', dolor:'Bajo', t:'El de toda la vida. Cura rápido y casi no duele.'}
+  ];
+  var MICRO=[
+    {n:'Cejas', k:['cejas pelo','cejas'], dur:'2 a 3 horas', dura:'1 a 3 años', t:'Pelo a pelo o efecto polvo. Te diseñamos la forma que favorece a tu cara antes de empezar, para que te despiertes con las cejas hechas.',
+     svg:'<svg viewBox="0 0 320 180"><path class="trazo" style="--l:260" d="M70 120c40-40 120-60 190-34" fill="none" stroke="#3a2a24" stroke-width="2" opacity=".25"/>'+(function(){var o='';for(var i=0;i<34;i++){var t=i/33,x=70+190*t,y=120-58*Math.sin(Math.PI*Math.min(1,t*1.15))+t*12;o+='<path class="trazo" style="--l:30;--d:'+(i*.03).toFixed(2)+'s" d="M'+x.toFixed(1)+' '+(y+8).toFixed(1)+'q4 -9 '+(8+t*6).toFixed(1)+' -14" fill="none" stroke="#3a2a24" stroke-width="2.2" stroke-linecap="round"/>';}return o;})()+'<path d="M90 160c40 10 120 10 170-6" fill="none" stroke="#3a2a24" stroke-width="2" stroke-linecap="round" opacity=".5"/></svg>'},
+    {n:'Labios', k:['labios'], dur:'2 a 3 horas', dura:'2 a 3 años', t:'Color y forma definida para unos labios con más vida. Del efecto natural al tono más intenso, tú eliges.',
+     svg:'<svg viewBox="0 0 320 180"><defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d1606b"/><stop offset="1" stop-color="#a73b4a"/></linearGradient></defs><path d="M60 92c30-30 60-42 82-30 10 6 26 6 36 0 22-12 52 0 82 30-40 40-80 56-100 56s-60-16-100-56z" fill="url(#gl)" opacity=".9"/><path class="trazo" style="--l:600" d="M60 92c30-30 60-42 82-30 10 6 26 6 36 0 22-12 52 0 82 30-40 40-80 56-100 56s-60-16-100-56z" fill="none" stroke="#6e1f2b" stroke-width="2.4"/><path class="trazo" style="--l:260;--d:.6s" d="M60 92c50 10 150 10 200 0" fill="none" stroke="#6e1f2b" stroke-width="2"/></svg>'},
+    {n:'Eyeliner', k:['eyeliner','ojos','raya'], dur:'1 a 2 horas', dura:'3 a 5 años', t:'La raya del ojo hecha para siempre: fina entre pestañas o con cola. Ni se corre ni se borra.',
+     svg:'<svg viewBox="0 0 320 180"><path d="M50 96c60-56 160-56 220 0-60 44-160 44-220 0z" fill="#fff" stroke="#3a2a24" stroke-width="2"/><circle cx="160" cy="92" r="30" fill="#6b4b3a"/><circle cx="160" cy="92" r="13" fill="#1d1411"/><circle cx="168" cy="84" r="5" fill="#fff"/><path class="trazo" style="--l:320" d="M50 96c60-56 160-56 220 0l26-22" fill="none" stroke="#1d1411" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'+(function(){var o='';for(var i=0;i<14;i++){var t=i/13,x=70+180*t,y=96-44*Math.sin(Math.PI*t)-2;o+='<path d="M'+x.toFixed(1)+' '+y.toFixed(1)+'l'+(-6+12*t).toFixed(1)+' -14" stroke="#1d1411" stroke-width="2" stroke-linecap="round"/>';}return o;})()+'</svg>'}
+  ];
+  function mostrarZona(z,precios){
+    var p=precioDe(precios,z.k), box=document.getElementById('piInfo'); box.textContent='';
+    box.appendChild(el('small',null,'Toca la oreja'));
+    box.appendChild(el('h3',null,z.n));
+    if(p&&p.precio) box.appendChild(el('div','pp',p.precio));
+    box.appendChild(el('p',null,z.t));
+    var d=el('div','datos'); d.appendChild(el('span',null,'Cura: '+z.cura)); d.appendChild(el('span',null,'Dolor: '+z.dolor)); box.appendChild(d);
+    document.querySelectorAll('#oreja .punto').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.n===z.n)});
+    PI_SEL=z.n;
+  }
+  var PI_SEL='', MI_SEL='';
+  function apartados(){
+    var a=EXTRA.apartados||{}, pi=EXTRA.piercing||{}, mi=EXTRA.micro||{};
+    var secP=document.getElementById('piercing'), secM=document.getElementById('micro');
+    secP.hidden=!a.piercing; secM.hidden=!a.micro;
+    document.getElementById('navP').hidden=!a.piercing; document.getElementById('navM').hidden=!a.micro;
+    if(a.piercing){
+      var t=document.getElementById('piTexto'); t.textContent=pi.texto||''; t.hidden=!pi.texto;
+      var o=document.getElementById('oreja'); o.querySelectorAll('.punto').forEach(function(b){b.remove()});
+      ZONAS_OREJA.forEach(function(z,i){ var b=el('button','punto'); b.type='button'; b.dataset.n=z.n; b.setAttribute('aria-label',z.n);
+        b.style.left=z.x+'%'; b.style.top=z.y+'%'; b.style.setProperty('--d',(i*.22).toFixed(2)+'s');
+        b.addEventListener('click',function(){mostrarZona(z,pi.precios)}); o.appendChild(b); });
+      mostrarZona(ZONAS_OREJA.filter(function(z){return z.n===PI_SEL})[0]||ZONAS_OREJA[0],pi.precios);
+      listaPrecios(document.getElementById('piLista'),pi.precios);
+      tira(document.getElementById('piFotos'),FOTOS_P);
+    }
+    if(a.micro){
+      var tm=document.getElementById('miTexto'); tm.textContent=mi.texto||''; tm.hidden=!mi.texto;
+      var tabs=document.getElementById('miTabs'); tabs.textContent='';
+      MICRO.forEach(function(m){ var b=el('button',null,m.n); b.type='button'; b.setAttribute('role','tab'); b.dataset.n=m.n;
+        b.addEventListener('click',function(){mostrarMicro(m,mi.precios)}); tabs.appendChild(b); });
+      mostrarMicro(MICRO.filter(function(m){return m.n===MI_SEL})[0]||MICRO[0],mi.precios);
+      listaPrecios(document.getElementById('miLista'),mi.precios);
+      tira(document.getElementById('miFotos'),FOTOS_M);
+    }
+  }
+  function mostrarMicro(m,precios){
+    MI_SEL=m.n;
+    document.querySelectorAll('#miTabs button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.n===m.n)});
+    var c=document.getElementById('miCard'), p=precioDe(precios,m.k); c.textContent='';
+    var ilu=el('div','mi-ilu'); ilu.innerHTML=m.svg; c.appendChild(ilu);
+    var tx=el('div'); tx.appendChild(el('h3',null,m.n)); if(p&&p.precio) tx.appendChild(el('div','pp',p.precio));
+    tx.appendChild(el('p',null,m.t));
+    var d=el('div','datos'); d.appendChild(el('span',null,'Sesión: '+m.dur)); d.appendChild(el('span',null,'Dura: '+m.dura)); d.appendChild(el('span',null,'Retoque al mes')); tx.appendChild(d);
+    c.appendChild(tx);
+  }
+  document.getElementById('piCita').addEventListener('click',function(){abrirWA('¡Hola! Quiero pedir cita para un piercing'+(PI_SEL?' de '+PI_SEL.toLowerCase():'')+'.');});
+  document.getElementById('miCita').addEventListener('click',function(){abrirWA('¡Hola! Quiero información para micropigmentación'+(MI_SEL?' de '+MI_SEL.toLowerCase():'')+'.');});
 
   /* ---------- Código QR de adorno (patrón fijo) ---------- */
   (function(){ var d='', s=7, i, j; function cuadro(x,y){d+='M'+x+' '+y+'h7v7h-7zM'+(x+1)+' '+(y+1)+'v5h5v-5zM'+(x+2)+' '+(y+2)+'h3v3h-3z';}
@@ -775,7 +1012,7 @@ window.DEMO = {
     campos.forEach(function(c){c.style.setProperty('--f',1)}); movil.querySelector('.firma').style.setProperty('--s',1); drive.classList.add('on'); pasos.forEach(function(l){l.classList.add('on')}); }
 
   /* ---------- Arranque ---------- */
-  function montar(){ portada(); estilos(); buscador(); equipo(); filtros(); pintar(); if(reduce&&estEls.length){estSec.querySelector('.est-st').style.position='static'; ponerEstilo(0);} frame(); }
+  function montar(){ portada(); estilos(); buscador(); equipo(); filtros(); pintar(); apartados(); if(reduce&&estEls.length){estSec.querySelector('.est-st').style.position='static'; ponerEstilo(0);} frame(); }
   if(esDemo){ prepararDemo(); montar(); }
   var inicial={}; try{inicial=JSON.parse(document.getElementById('tw-inicial').textContent)}catch(e){}
   mapa(inicial.direccion);
@@ -783,6 +1020,8 @@ window.DEMO = {
     .then(function(r){return r.ok?r.json():null}).then(function(d){ if(!d) return;
       var c=d.contenido||{}; mapa(c.direccion||inicial.direccion);
       if(!esDemo){ prepararPanel(d); montar(); }
+      else if(c.apartados && (c.apartados.piercing||c.apartados.micro)){ /* en la demo, si se activan en el panel, manda el panel */
+        EXTRA={apartados:c.apartados, piercing:c.piercing||{}, micro:c.micro||{}}; apartados(); }
     }).catch(function(){ if(!esDemo) montar(); });
   if(!esDemo && !ID) montar();
   revelar(); frame();
