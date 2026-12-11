@@ -609,9 +609,15 @@ window.DEMO = {
     return {id:nombre, nombre:i.nombre, sub:i.sub, ac:i.ac, bg:i.bg, desc:(extra&&extra.desc)||i.desc, k:i.k, foto:extra&&extra.foto||'', artista:extra&&extra.artista||'', precio:extra&&extra.precio||''};
   }
   function separarEspeciales(lista){
-    FOTOS_P=lista.filter(function(f){return f.estilo==='Piercing'});
-    FOTOS_M=lista.filter(function(f){return f.estilo==='Micropigmentación'});
-    return lista.filter(function(f){return ESPECIALES.indexOf(f.estilo)<0});
+    FOTOS_P=lista.filter(function(f){return f.tecnica==='piercing'||f.estilo==='Piercing'});
+    FOTOS_M=lista.filter(function(f){return f.tecnica==='micropigmentacion'||f.estilo==='Micropigmentación'});
+    return lista.filter(function(f){return FOTOS_P.indexOf(f)<0 && FOTOS_M.indexOf(f)<0});
+  }
+  /* Lo que el estudio marca en su panel: qué técnicas hace y el texto y precios de cada una */
+  function extraPanel(d){
+    var hace=Array.isArray(d.tecnicas)?d.tecnicas:['tatuaje'], t=(d.contenido&&d.contenido.tecnicas)||{};
+    function una(k){var x=t[k]||{}; return {titulo:x.titulo||'', texto:x.texto||'', precios:(x.servicios||[]).map(function(s){return {nombre:s.nombre, precio:s.precio||'', desc:s.descripcion||''}})};}
+    return {apartados:{piercing:hace.indexOf('piercing')>=0, micro:hace.indexOf('micropigmentacion')>=0}, piercing:una('piercing'), micro:una('micropigmentacion')};
   }
   function prepararDemo(){
     EQUIPO = DEMO.equipo;
@@ -622,7 +628,7 @@ window.DEMO = {
   function prepararPanel(d){
     var colores=['#e0453a','#f0a050','#5fcf8d','#c191f0','#f2c230','#7fb6ff'];
     EQUIPO = (d.equipo||[]).map(function(p,i){return {id:'a'+i, nombre:p.nombre||'', estilo:p.estilo||'', bio:p.bio||'', foto:/^https:\/\//.test(p.foto||'')?p.foto:'', instagram:p.instagram||''}});
-    var todas = (d.fotos||[]).filter(function(f){return /^https:\/\//.test(f.url||'')}).map(function(f){return {url:f.url, zona:String(f.zona||'').trim(), estilo:String(f.estilo||'').trim()}});
+    var todas = (d.fotos||[]).filter(function(f){return /^https:\/\//.test(f.url||'')}).map(function(f){return {url:f.url, zona:String(f.zona||'').trim(), estilo:String(f.estilo||'').trim(), tecnica:f.tecnica||'tatuaje'}});
     FOTOS = separarEspeciales(todas);
     /* Si el estudio ha marcado el estilo de sus fotos, la sección de estilos sale de ahí; si no, de su equipo */
     var vistos={}, orden=Object.keys(ESTILO_INFO);
@@ -640,8 +646,7 @@ window.DEMO = {
         return {id:'eq'+i, nombre:p.estilo, sub:'', artista:p.id, foto:p.foto, ac:colores[i%colores.length], bg:'#121110', precio:'', desc:p.bio, k:null};
       });
     }
-    var c=d.contenido||{};
-    EXTRA = {apartados:c.apartados||{}, piercing:c.piercing||{}, micro:c.micro||{}};
+    EXTRA = extraPanel(d);
   }
   function artista(id){for(var i=0;i<EQUIPO.length;i++) if(EQUIPO[i].id===id) return EQUIPO[i]; return null;}
   function estilo(id){for(var i=0;i<ESTILOS.length;i++) if(ESTILOS[i].id===id) return ESTILOS[i]; return null;}
@@ -924,6 +929,7 @@ window.DEMO = {
     document.getElementById('navP').hidden=!a.piercing; document.getElementById('navM').hidden=!a.micro;
     if(a.piercing){
       var t=document.getElementById('piTexto'); t.textContent=pi.texto||''; t.hidden=!pi.texto;
+      tituloAp('#piercing',pi.titulo,'Piercing');
       var o=document.getElementById('oreja'); o.querySelectorAll('.punto').forEach(function(b){b.remove()});
       ZONAS_OREJA.forEach(function(z,i){ var b=el('button','punto'); b.type='button'; b.dataset.n=z.n; b.setAttribute('aria-label',z.n);
         b.style.left=z.x+'%'; b.style.top=z.y+'%'; b.style.setProperty('--d',(i*.22).toFixed(2)+'s');
@@ -934,6 +940,7 @@ window.DEMO = {
     }
     if(a.micro){
       var tm=document.getElementById('miTexto'); tm.textContent=mi.texto||''; tm.hidden=!mi.texto;
+      tituloAp('#micro',mi.titulo,'Micropigmentación');
       var tabs=document.getElementById('miTabs'); tabs.textContent='';
       MICRO.forEach(function(m){ var b=el('button',null,m.n); b.type='button'; b.setAttribute('role','tab'); b.dataset.n=m.n;
         b.addEventListener('click',function(){mostrarMicro(m,mi.precios)}); tabs.appendChild(b); });
@@ -941,6 +948,10 @@ window.DEMO = {
       listaPrecios(document.getElementById('miLista'),mi.precios);
       tira(document.getElementById('miFotos'),FOTOS_M);
     }
+  }
+  function tituloAp(sel,titulo,def){
+    var h=document.querySelector(sel+' .tit'), em=h.querySelector('em');
+    h.textContent=''; h.appendChild(em); h.appendChild(document.createTextNode(titulo||def));
   }
   function mostrarMicro(m,precios){
     MI_SEL=m.n;
@@ -1020,8 +1031,15 @@ window.DEMO = {
     .then(function(r){return r.ok?r.json():null}).then(function(d){ if(!d) return;
       var c=d.contenido||{}; mapa(c.direccion||inicial.direccion);
       if(!esDemo){ prepararPanel(d); montar(); }
-      else if(c.apartados && (c.apartados.piercing||c.apartados.micro)){ /* en la demo, si se activan en el panel, manda el panel */
-        EXTRA={apartados:c.apartados, piercing:c.piercing||{}, micro:c.micro||{}}; apartados(); }
+      else { /* en la demo, si se activan en el panel, manda el panel (y sus fotos de piercing o micro) */
+        var ex=extraPanel(d);
+        if(ex.apartados.piercing||ex.apartados.micro){
+          var pf=(d.fotos||[]).filter(function(f){return /^https:\/\//.test(f.url||'')});
+          var fp=pf.filter(function(f){return f.tecnica==='piercing'}), fm=pf.filter(function(f){return f.tecnica==='micropigmentacion'});
+          if(ex.apartados.piercing){EXTRA.piercing=(ex.piercing.texto||ex.piercing.precios.length)?ex.piercing:DEMO.piercing; if(fp.length) FOTOS_P=fp;}
+          if(ex.apartados.micro){EXTRA.micro=(ex.micro.texto||ex.micro.precios.length)?ex.micro:DEMO.micro; if(fm.length) FOTOS_M=fm;}
+          apartados();
+        } }
     }).catch(function(){ if(!esDemo) montar(); });
   if(!esDemo && !ID) montar();
   revelar(); frame();
