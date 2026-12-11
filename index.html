@@ -7,6 +7,7 @@
 <meta name="description" content="Web de demostración de TachánWeb para estudios de tatuaje: estilos, artistas, trabajos y consentimiento digital. El estudio y los trabajos son inventados.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0e0d0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2212%22 fill=%22%23d9372b%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
@@ -50,6 +51,7 @@ h1,h2,h3{margin:0;font-weight:400}
 .btn-c{background:var(--rojo);border-color:var(--rojo);color:#fff}
 .hdr .btn{min-height:40px;padding:0 15px;font-size:14px}
 @media(min-width:900px){.nav{display:flex}}
+@media(min-width:700px) and (max-width:899px){.est-foto{height:50svh}.est-n{font-size:clamp(54px,11vw,120px)}}
 
 /* Portada */
 .hero{position:relative;padding:34px 0 0;overflow:hidden}
@@ -71,7 +73,8 @@ h1,h2,h3{margin:0;font-weight:400}
 .abanico figcaption{position:absolute;left:10px;bottom:10px;background:rgba(14,13,12,.72);color:#fff;font-size:12px;padding:5px 10px;border-radius:99px;backdrop-filter:blur(6px)}
 @media(min-width:900px){
   .hero{padding-top:56px}
-  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:end}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:70px;align-items:end}
+  .abanico figure{width:min(24vw,300px)}
   .abanico{height:600px;margin:0}
   .h1{font-size:clamp(80px,8.4vw,150px)}
 }
@@ -89,9 +92,9 @@ h1,h2,h3{margin:0;font-weight:400}
 .est-cab h2{font:400 15px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;opacity:.7}
 .est-num{font:400 15px/1 var(--sans);letter-spacing:.1em;opacity:.7}.est-num b{color:var(--ac);font-weight:700;transition:color .6s}
 .est-esc{position:relative}
-.est{position:absolute;inset:0;display:grid;grid-template-rows:1fr auto;gap:16px;align-content:center;pointer-events:none}
+.est{position:absolute;inset:0;display:grid;grid-template-rows:auto auto;gap:18px;align-content:center;pointer-events:none}
 .est.on{pointer-events:auto}
-.est-foto{position:relative;justify-self:center;height:100%;max-height:40svh;aspect-ratio:4/5;border-radius:16px;overflow:hidden;
+.est-foto{position:relative;justify-self:center;height:40vh;height:40svh;aspect-ratio:4/5;border-radius:16px;overflow:hidden;
   clip-path:inset(100% 0 0 0 round 16px);transition:clip-path .8s cubic-bezier(.7,0,.2,1)}
 .est.on .est-foto{clip-path:inset(0 0 0 0 round 16px)}
 .est.sal .est-foto{clip-path:inset(0 0 100% 0 round 16px)}
@@ -113,7 +116,8 @@ h1,h2,h3{margin:0;font-weight:400}
 @media(min-width:900px){
   .est-st{padding:calc(var(--top) + 84px) 6vw 30px}
   .est{grid-template-rows:none;grid-template-columns:1fr 1fr;align-items:center;gap:6vw}
-  .est-foto{order:2;max-height:68vh;justify-self:start}
+  .est-foto{order:2;height:min(68vh,620px);justify-self:start}
+  .est-n{font-size:clamp(54px,6.4vw,120px)}
   .est-d{font-size:17px}
 }
 
@@ -121,7 +125,8 @@ h1,h2,h3{margin:0;font-weight:400}
 .bloque{padding:90px 0}
 .tit{font:400 clamp(48px,12vw,120px)/.88 var(--disp);text-transform:uppercase}
 .tit em{font:italic 400 .5em/1 var(--serif);text-transform:none;color:var(--rojo);display:block;margin-bottom:6px;transition:color .6s}
-#buscador .tit em,#cons .tit em{color:var(--ac)}
+#buscador .tit em{color:var(--ac)}
+#cons .tit em{color:#ff8d7e}
 .intro{max-width:56ch;font-size:17px;color:#3e3a35;margin:18px 0 0}
 .intro p{margin:0 0 12px}
 .rev{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .9s cubic-bezier(.2,.7,.2,1)}
@@ -165,7 +170,7 @@ h1,h2,h3{margin:0;font-weight:400}
 .filtros button{flex:none;min-height:42px;padding:0 16px;border-radius:99px;border:1.5px solid var(--linea);background:transparent;font-size:14.5px;white-space:nowrap}
 .filtros button i{font-style:normal;opacity:.5;margin-left:4px;font-size:12.5px}
 .filtros button[aria-pressed="true"]{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
-.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px;transition:opacity .25s}
+.gal{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-flow:dense;gap:10px;margin-top:14px;transition:opacity .25s}
 .gal.fuera{opacity:0}
 .g{position:relative;aspect-ratio:4/5;border:0;padding:0;border-radius:14px;overflow:hidden;background:#d8d1c4}
 .g:nth-child(5n+1){grid-row:span 2;aspect-ratio:auto}
@@ -258,7 +263,7 @@ h1,h2,h3{margin:0;font-weight:400}
 .cons-st .intro{font-size:15px}
 .pasos{list-style:none;margin:0;padding:0;display:flex;gap:6px;flex-wrap:wrap}
 .pasos li{font-size:13px;padding:7px 12px;border-radius:99px;border:1px solid rgba(239,233,223,.2);opacity:.45;transition:all .3s}
-.pasos li.on{opacity:1;background:var(--ac);border-color:var(--ac);color:#111}
+.pasos li.on{opacity:1;background:var(--rojo);border-color:var(--rojo);color:#fff}
 .movil{justify-self:center;width:min(230px,58vw);height:min(330px,40svh);border-radius:34px;border:8px solid #2a2724;background:#f7f3ec;color:#111;padding:20px 14px;display:flex;flex-direction:column;gap:9px;font-size:11.5px;position:relative;overflow:hidden;max-height:52svh}
 .movil .t{font:400 17px/1 var(--disp);text-transform:uppercase}
 .movil .c{border-bottom:1px solid #cfc7ba;padding:4px 0 3px;color:rgba(138,131,121,calc(1 - var(--f,0)));position:relative;white-space:nowrap}
@@ -301,12 +306,19 @@ footer a{color:#efe9df}
 .barra.on{transform:none}
 .barra .btn{min-height:52px;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}
 .barra .btn:first-child{background:var(--papel)}
+.barra .btn-n{border-color:rgba(239,233,223,.35)}
 @media(min-width:900px){.barra{display:none}}
 body:has(.visor.open) .barra{display:none}
 
+#estilos.estatico .est-st{position:static;height:auto;display:block}
+#estilos.estatico .est{position:relative;inset:auto;margin-top:50px}
+#estilos.estatico .est-foto,#estilos.estatico .est.sal .est-foto{clip-path:none}
+#estilos.estatico .est-tx{opacity:1;transform:none}
+#estilos.estatico .est-dots,#estilos.estatico .est-num{display:none}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
   .rev{opacity:1;transform:none}
+  .mi-ilu .trazo{stroke-dashoffset:0}
 }
 </style>
 </head>
@@ -673,11 +685,13 @@ window.DEMO = {
     }
     ajustar(); addEventListener('resize',function(){rota.style.fontSize='';ajustar();});
     if(document.fonts) document.fonts.ready.then(function(){rota.style.fontSize='';ajustar();});
+    var s0=ESTILOS[0]; if(s0) rota.style.setProperty('--ac',s0.ac);
     if(!reduce && spans.length>1) setInterval(function(){
+      if(rota.getBoundingClientRect().bottom<0) return; /* fuera de pantalla no hace falta moverla */
       spans[i].classList.remove('on'); spans[i].classList.add('fuera');
       var prev=spans[i]; setTimeout(function(){prev.classList.remove('fuera')},750);
       i=(i+1)%spans.length; spans[i].classList.add('on');
-      var s=ESTILOS[i%ESTILOS.length]; if(s) root.style.setProperty('--ac',s.ac);
+      var s=ESTILOS[i%ESTILOS.length]; if(s) rota.style.setProperty('--ac',s.ac);
     },2200);
 
     var ab=document.getElementById('abanico'); ab.textContent='';
@@ -723,7 +737,7 @@ window.DEMO = {
     dots=[].slice.call(db.children);
     medirEstilos(); estAct=-1; frame();
   }
-  function medirEstilos(){ if(ESTILOS.length) estSec.style.height=reduce?'auto':(ESTILOS.length*70+100)+'vh'; }
+  function medirEstilos(){ if(ESTILOS.length) estSec.style.height=reduce?'auto':(ESTILOS.length*70+100)+'vh'; if(reduce) estSec.classList.add('estatico'); }
   function irEstilo(i){
     var r=estSec.getBoundingClientRect(), y=scrollY+r.top+(estSec.offsetHeight-vh)*((i+.5)/ESTILOS.length);
     scrollTo({top:y,behavior:reduce?'auto':'smooth'});
@@ -732,7 +746,7 @@ window.DEMO = {
     if(i===estAct) return;
     estEls.forEach(function(e,k){e.classList.toggle('on',k===i); e.classList.toggle('sal',k<i);});
     dots.forEach(function(d,k){d.setAttribute('aria-current',k===i)});
-    var s=ESTILOS[i]; estSec.style.setProperty('--bg',s.bg); root.style.setProperty('--ac',s.ac);
+    var s=ESTILOS[i]; estSec.style.setProperty('--bg',s.bg); estSec.style.setProperty('--ac',s.ac);
     document.getElementById('estNum').innerHTML='<b>'+dos(i+1)+'</b> / '+dos(ESTILOS.length);
     estAct=i;
   }
@@ -765,7 +779,7 @@ window.DEMO = {
   function recomendar(n){
     var res=document.getElementById('res'), r=ranking(), s=r[n%r.length].s, a=artista(s.artista);
     res.className='res'; res.textContent='';
-    var im=el('img'); im.src=s.foto; im.alt=''; res.appendChild(im);
+    if(s.foto){var im=el('img'); im.src=s.foto; im.alt=''; res.appendChild(im);} else res.style.gridTemplateColumns='1fr';
     var d=el('div'); d.appendChild(el('small',null,n?'Otra opción':'Tu estilo'));
     d.appendChild(el('h4',null,nombreEstilo(s)));
     d.appendChild(el('p',null,(a?'Con '+a.nombre:'')+(s.precio?' · '+s.precio:'')));
@@ -782,7 +796,7 @@ window.DEMO = {
     if(FOTOS.some(function(f){return f.estilo===s.id})){var v=el('button','btn','Ver trabajos'); v.type='button'; v.addEventListener('click',function(){filtrar('e:'+s.id,true)}); bts.appendChild(v);}
     d.appendChild(bts);
     var o=el('div','otra'), ob=el('button',null,'Enséñame otra opción'); ob.type='button'; ob.addEventListener('click',function(){recomendar(n+1)}); o.appendChild(ob); d.appendChild(o);
-    res.appendChild(d); root.style.setProperty('--ac',s.ac);
+    res.appendChild(d); document.getElementById('buscador').style.setProperty('--ac',s.ac);
   }
 
   /* ---------- Artistas ---------- */
@@ -790,7 +804,7 @@ window.DEMO = {
     var box=document.getElementById('eq'); box.textContent='';
     document.getElementById('equipo').hidden=!EQUIPO.length;
     EQUIPO.forEach(function(p){
-      var b=el('button','art rev'); b.type='button';
+      var b=el('article','art rev');
       var f=el('div','f');
       if(p.foto){var im=el('img'); im.src=p.foto; im.alt=p.nombre; im.loading='lazy'; f.appendChild(im);}
       f.appendChild(el('span','ini',iniciales(p.nombre))); b.appendChild(f);
@@ -798,15 +812,18 @@ window.DEMO = {
       if(p.estilo) b.appendChild(el('div','e',p.estilo));
       if(p.bio) b.appendChild(el('p','b',p.bio));
       if(p.instagram){var ig=el('a','ig','@'+p.instagram); ig.href='https://instagram.com/'+encodeURIComponent(p.instagram); ig.target='_blank'; ig.rel='noopener'; ig.addEventListener('click',function(e){e.stopPropagation()}); b.appendChild(ig);}
-      if(FOTOS.some(function(f){return f.artista===p.id})) b.addEventListener('click',function(){filtrar('a:'+p.id,true)});
-      else b.style.cursor='default';
+      if(FOTOS.some(function(f){return f.artista===p.id})){
+        b.setAttribute('role','button'); b.tabIndex=0; b.setAttribute('aria-label','Ver los trabajos de '+p.nombre); b.style.cursor='pointer';
+        b.addEventListener('click',function(){filtrar('a:'+p.id,true)});
+        b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault(); filtrar('a:'+p.id,true);}});
+      }
       box.appendChild(b);
     });
     revelar();
   }
 
   /* ---------- Trabajos con filtro y visor ---------- */
-  var filtro='', vista=[];
+  var filtro='', vista=[], galeria=[];
   function claveDe(f,t){ return t==='e'?f.estilo:t==='a'?f.artista:f.zona; }
   function filtros(){
     var box=document.getElementById('filtros'); box.textContent='';
@@ -837,15 +854,15 @@ window.DEMO = {
   function pintar(){
     var gal=document.getElementById('gal'); gal.textContent='';
     var t=filtro.charAt(0), v=filtro.slice(2);
-    vista=filtro?FOTOS.filter(function(f){return claveDe(f,t)===v}):FOTOS.slice();
+    galeria=filtro?FOTOS.filter(function(f){return claveDe(f,t)===v}):FOTOS.slice();
     document.getElementById('trabajos').hidden=!FOTOS.length;
-    vista.forEach(function(f,i){
+    galeria.forEach(function(f,i){
       var b=el('button','g'); b.type='button';
       var s=f.estilo&&estilo(f.estilo), a=f.artista&&artista(f.artista);
       var im=el('img'); im.src=f.url; im.loading='lazy'; im.alt='Tatuaje'+(s?' de '+nombreEstilo(s).toLowerCase():'')+(f.zona?' en '+f.zona.toLowerCase():'');
       b.appendChild(im);
       b.appendChild(el('span',null,s?nombreEstilo(s).replace(' en blanco y negro',' B/N'):(f.zona||dos(i+1))));
-      b.addEventListener('click',function(){abrir(i)});
+      b.addEventListener('click',function(){vista=galeria; abrir(i)});
       gal.appendChild(b);
     });
     frame();
@@ -1023,12 +1040,13 @@ window.DEMO = {
     campos.forEach(function(c){c.style.setProperty('--f',1)}); movil.querySelector('.firma').style.setProperty('--s',1); drive.classList.add('on'); pasos.forEach(function(l){l.classList.add('on')}); }
 
   /* ---------- Arranque ---------- */
-  function montar(){ portada(); estilos(); buscador(); equipo(); filtros(); pintar(); apartados(); if(reduce&&estEls.length){estSec.querySelector('.est-st').style.position='static'; ponerEstilo(0);} frame(); }
+  function montar(){ portada(); estilos(); buscador(); equipo(); filtros(); pintar(); apartados(); if(reduce&&estEls.length){estEls.forEach(function(e){e.classList.add('on')}); estSec.style.setProperty('--bg','#121110');} frame(); }
   if(esDemo){ prepararDemo(); montar(); }
+  else ['estilos','buscador','equipo','trabajos'].forEach(function(id){document.getElementById(id).hidden=true}); /* hasta que llegue lo del panel */
   var inicial={}; try{inicial=JSON.parse(document.getElementById('tw-inicial').textContent)}catch(e){}
   mapa(inicial.direccion);
   if(ID) fetch('https://motor-consentimientos.vercel.app/api/web?id='+encodeURIComponent(ID))
-    .then(function(r){return r.ok?r.json():null}).then(function(d){ if(!d) return;
+    .then(function(r){return r.ok?r.json():null}).then(function(d){ if(!d){ if(!esDemo) montar(); return; }
       var c=d.contenido||{}; mapa(c.direccion||inicial.direccion);
       if(!esDemo){ prepararPanel(d); montar(); }
       else { /* en la demo, si se activan en el panel, manda el panel (y sus fotos de piercing o micro) */
